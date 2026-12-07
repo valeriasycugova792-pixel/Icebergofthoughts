@@ -4,107 +4,107 @@
    ===================================================================== */
 :root {
   /* основа */
-  --bg: #f6f5fa;
-  --ink: #161b33;                    /* заголовки */
-  --text: #4a4f66;                   /* основной текст */
-  --line: rgba(22, 27, 51, 0.14);
-  --line-strong: rgba(22, 27, 51, 0.3);
-  --sh: 22, 27, 51;                  /* цвет теней (RGB) */
+  --bg: #f5efe3;
+  --ink: #1d2a21;                    /* заголовки */
+  --text: #4a463b;                   /* основной текст */
+  --line: rgba(29, 42, 33, 0.14);
+  --line-strong: rgba(29, 42, 33, 0.3);
+  --sh: 29, 42, 33;                  /* цвет теней (RGB) */
 
   /* поверхности и стекло */
-  --surface: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.7);
   --surface-2: rgba(255, 255, 255, 0.62);
   --surface-hover: rgba(255, 255, 255, 0.85);
   --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-strong: rgba(255, 255, 255, 0.82);
   --edge-a: rgba(255, 255, 255, 0.95);       /* обводка стекла: белая */
-  --edge-b: rgba(107, 79, 224, 0.32);        /* …переходит в салатовую */
+  --edge-b: rgba(31, 58, 43, 0.32);        /* …переходит в салатовую */
   --edge-c: rgba(255, 255, 255, 0.4);
   --field-bg: rgba(255, 255, 255, 0.75);
-  --focus: rgba(107, 79, 224, 0.25);
+  --focus: rgba(168, 105, 58, 0.25);
   --spot: rgba(255, 255, 255, 0.7);
-  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23161b33' stroke-width='2'><path d='M1 1l6 6 6-6'/></svg>");
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%236b4b3a' stroke-width='2'><path d='M1 1l6 6 6-6'/></svg>");
 
   /* кнопки */
-  --btn-bg: #161b33;
-  --btn-solid: #161b33;
-  --btn-fg: #f4f3fb;
-  --btn-accent: #c4b5ff;
-  --btn-accent-fg: #151a33;
+  --btn-bg: #1d2a21;
+  --btn-solid: #1d2a21;
+  --btn-fg: #f5efe3;
+  --btn-accent: #a8693a;
+  --btn-accent-fg: #fbf6ea;
 
   /* акценты */
-  --accent: #6b4fe0;                 /* выделенные слова в заголовках */
-  --accent-d: #5640c4;
-  --eyebrow: #6b4fe0;                /* рукописные подписи */
+  --accent: #a8693a;                 /* выделенные слова в заголовках */
+  --accent-d: #8a5530;
+  --eyebrow: #9a5f35;                /* рукописные подписи */
   --logo-ico: #5e8a46;
-  --dot: #2fbf9b;
-  --ico-bg: linear-gradient(145deg, #ffffff, #e6e4f7);
-  --ico-fg: #3a2fa0;
+  --dot: #5f8f45;
+  --ico-bg: linear-gradient(145deg, #ffffff, #e9e0cb);
+  --ico-fg: #1f3a2b;
 
   /* цвета карточек «Мой подход» */
-  --tint-a: #ecebf6;
-  --tint-b: #e4ecfb;
-  --tint-c: #f1eefb;
-  --approach-bg: #151a33;
+  --tint-a: #ebe2cf;
+  --tint-b: #e3e8d9;
+  --tint-c: #f3ecdd;
+  --approach-bg: #1f3326;
   --band: rgba(0, 0, 0, 0);
 
   /* насыщенные секции */
-  --quote-bg: #0f1330;
-  --quote-glow-a: rgba(130, 120, 255, 0.28);
-  --quote-em: #ddd5ff;
-  --quote-glow-b: rgba(120, 170, 255, 0.2);
-  --cta-bg: #151a33;
-  --cta-glow-a: rgba(130, 120, 255, 0.26);
-  --cta-glow-b: rgba(120, 170, 255, 0.2);
-  --on-dark: #f4f3fb;
-  --on-dark-soft: rgba(244, 243, 251, 0.78);
-  --hl: #c4b5ff;
-  --hl-em: #ddd5ff;
+  --quote-bg: #13211a;
+  --quote-glow-a: rgba(232, 163, 92, 0.22);
+  --quote-em: #1d2a21;
+  --quote-glow-b: rgba(214, 120, 90, 0.16);
+  --cta-bg: #1f3326;
+  --cta-glow-a: rgba(214, 190, 150, 0.14);
+  --cta-glow-b: rgba(168, 105, 58, 0.2);
+  --on-dark: #f5efe3;
+  --on-dark-soft: rgba(245, 239, 227, 0.78);
+  --hl: #e6b98a;
+  --hl-em: #f0c9a0;
 
   /* подвал */
-  --footer-bg: #0e1128;
-  --footer-text: rgba(244, 243, 251, 0.78);
-  --footer-ink: #f4f3fb;
-  --footer-head: #c4b5ff;
-  --footer-line: rgba(244, 243, 251, 0.16);
+  --footer-bg: #16241b;
+  --footer-text: rgba(245, 239, 227, 0.78);
+  --footer-ink: #f5efe3;
+  --footer-head: #e6b98a;
+  --footer-line: rgba(245, 239, 227, 0.16);
 
   /* обложки встреч */
-  --cover-song: linear-gradient(145deg, #7b5cff, #e6a4ff);
-  --cover-cards: linear-gradient(145deg, #3d6bff, #9fd0ff);
-  --cover-paint: linear-gradient(145deg, #5b45d6, #b9a6ff);
+  --cover-song: linear-gradient(145deg, #8a5a3a, #d9a86c);
+  --cover-cards: linear-gradient(145deg, #1f3a2b, #4c6b55);
+  --cover-paint: linear-gradient(145deg, #6b4b3a, #b08968);
 
   /* фон, свет, фото */
-  --amb-1: rgba(160, 150, 255, 0.3);
-  --amb-2: rgba(140, 190, 255, 0.22);
-  --amb-3: rgba(210, 160, 255, 0.16);
-  --cur-a: rgba(150, 140, 255, 0.28);
-  --cur-b: rgba(120, 170, 255, 0.3);
-  --halo: rgba(150, 140, 255, 0.35);
+  --amb-1: rgba(214, 190, 150, 0.38);
+  --amb-2: rgba(150, 185, 140, 0.16);
+  --amb-3: rgba(176, 137, 104, 0.22);
+  --cur-a: rgba(214, 190, 150, 0.3);
+  --cur-b: rgba(168, 105, 58, 0.22);
+  --halo: rgba(214, 190, 150, 0.4);
   --frame-bg: rgba(255, 255, 255, 0.4);
-  --photo-bg: #e6e4f4;
+  --photo-bg: #e3dcc8;
 
   /* плеер и плашка «идёт запись»: тёмные, чтобы хорошо читались на светлом фоне */
   --player-bg: rgba(21, 26, 51, 0.92);
-  --player-ink: #f6f5fa;
-  --player-text: rgba(244, 243, 251, 0.72);
-  --player-accent: #c4b5ff;
+  --player-ink: #fbf7ef;
+  --player-text: rgba(245, 239, 227, 0.72);
+  --player-accent: #e8b88a;
   --player-hover: rgba(255, 255, 255, 0.14);
-  --player-play: #c4b5ff;
-  --player-play-fg: #151a33;
+  --player-play: #e8b88a;
+  --player-play-fg: #1f3326;
   --player-line: rgba(255, 255, 255, 0.22);
-  --chip-bg: rgba(255, 255, 255, 0.82);
-  --chip-fg: #161b33;
-  --mark: rgba(150, 160, 255, 0.42);    /* светло-зелёный маркер под «целый мир» */
+  --chip-bg: #f5efe3;
+  --chip-fg: #1d2a21;
+  --mark: rgba(150, 190, 110, 0.42);    /* светло-зелёный маркер под «целый мир» */
 
   /* плеер */
-  --disc: conic-gradient(#0f1330, #5b45d6, #0f1330, #3d6bff, #0f1330);
-  --disc-core: linear-gradient(145deg, #c4b5ff, #ffffff);
-  --eq-a: #c4b5ff;
-  --eq-b: #7ba7ff;
+  --disc: conic-gradient(#25402f, #5e7f50, #25402f, #3b2a22, #25402f);
+  --disc-core: linear-gradient(145deg, #e8b88a, #ffffff);
+  --eq-a: #e8b88a;
+  --eq-b: #a8693a;
 
   /* декор на фоне */
-  --deco: #2fbf9b;
+  --deco: #5f8f45;
   --deco-o: 0.38;
-  --deco-alt: #6b4fe0;
+  --deco-alt: #a8693a;
   --deco-alt-o: 0.45;
 }

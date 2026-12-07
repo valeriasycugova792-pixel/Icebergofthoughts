@@ -15,6 +15,7 @@
   const theme = document.documentElement.dataset.theme || "forest";
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   /* формы частиц */
   const SVG = {
@@ -24,7 +25,7 @@
     star: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>',
   };
   const PALETTE = {
-    forest: { petals: ["#8fb36a", "#6f9a4a", "#c58b4a", "#a8693a", "#d9b25f", "#b7d98a"], shapes: ["leaf", "heart", "sparkle"] },
+    forest: { petals: ["#8fb36a", "#6f9a4a", "#c58b4a", "#a8693a", "#d9b25f", "#b7d98a"], shapes: ["heart", "sparkle"] },
     cosmos: { petals: ["#ff9fd2", "#c9b0ff", "#9fc4ff", "#ffc2e6", "#ffffff", "#b79cff"], shapes: ["sparkle", "star", "heart"] },
   }[theme];
 
@@ -41,6 +42,39 @@
   const onScroll = () => header?.classList.toggle("is-stuck", window.scrollY > 24);
   onScroll();
   addEventListener("scroll", onScroll, { passive: true });
+
+  /* Главный экран: слова заголовка выезжают по очереди, фото «раскрывается» */
+  const root = document.documentElement;
+  const splitNode = (node, counter) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/( +)/).forEach((part) => {
+          if (!part) return;
+          if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span");
+          w.className = "w";
+          w.innerHTML = "<span></span>";
+          w.firstChild.textContent = part;
+          w.style.setProperty("--wi", counter.i++);
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) splitNode(n, counter);
+    });
+  };
+  $$("[data-split]").forEach((el) => {
+    if (reduce) { el.classList.add("is-split", "is-in"); return; }
+    try { splitNode(el, { i: 0 }); el.classList.add("is-split"); } catch { el.classList.add("is-split", "is-in"); }
+  });
+  const startHero = () => {
+    if (root.classList.contains("is-ready")) return;
+    root.classList.add("is-ready");
+    $$("[data-split][data-hero]").forEach((el) => el.classList.add("is-in"));
+    setTimeout(() => root.classList.add("is-revealed"), 2200);
+  };
+  (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(startHero, 80));
+  setTimeout(startHero, 2200); // запасной вариант, если шрифты не загрузились
 
   /* 2. Появление блоков при скролле --------------------------------- */
   const reveals = $$("[data-reveal]");
@@ -156,6 +190,172 @@
       });
       if (tilt) el.addEventListener("mouseleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
     });
+  }
+
+  /* 4а. Цитата с «дверями»: слова и двери выбираются вместе */
+  const moodBox = $(".mood");
+  if (moodBox) {
+    const picks = $$(".pick", moodBox), doors = $$(".door", moodBox), dots = $$(".mood__dots i", moodBox);
+    let cur = 0, timer = null, inView = false, hold = false;
+    const setMood = (n) => {
+      n = (n + doors.length) % doors.length;
+      if (n === cur) return;
+      cur = n;
+      doors.forEach((d, i) => { d.classList.toggle("is-on", i === cur); d.setAttribute("aria-pressed", String(i === cur)); });
+      picks.forEach((p, i) => p.classList.toggle("is-on", i === cur));
+      dots.forEach((x) => x.classList.remove("is-on"));
+      void moodBox.offsetWidth;
+      dots[cur].classList.add("is-on");
+    };
+    const play = () => {
+      clearInterval(timer);
+      if (reduce) return;
+      timer = setInterval(() => { if (inView && !hold && !document.hidden) setMood(cur + 1); }, 5200);
+    };
+    picks.forEach((p) => p.addEventListener("click", () => { setMood(+p.dataset.i); play(); }));
+    doors.forEach((d, i) => {
+      d.addEventListener("click", () => { setMood(i); play(); });
+      if (fine) d.addEventListener("mouseenter", () => setMood(i));
+    });
+    moodBox.addEventListener("mouseenter", () => { hold = true; moodBox.classList.add("is-hold"); });
+    moodBox.addEventListener("mouseleave", () => { hold = false; moodBox.classList.remove("is-hold"); });
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => { inView = e[0].isIntersecting; }, { threshold: 0.35 }).observe(moodBox);
+    else inView = true;
+    play();
+  }
+
+  
+  /* 4г. Галерея-завеса: закреплённая сцена, ива раздвигается, фото «пролетают» одно за другим */
+  const gal = $(".gallery");
+  if (gal) {
+    const track = $(".gallery__track", gal), figs = $$(".g-shot", gal);
+    const vl = $(".gallery__veil--l", gal), vr = $(".gallery__veil--r", gal), bar = $(".gallery__bar", gal);
+    const mq = matchMedia("(min-width: 961px)");
+    const OFF = [[2, -3, -2], [-7, 3, 3], [7, -2, -3], [-4, 2, 2]]; // сдвиг по x (vw), y (vh) и наклон (°)
+    let pinned = false, queued = false;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const render = () => {
+      queued = false;
+      if (!pinned) return;
+      const vh = innerHeight, rect = track.getBoundingClientRect();
+      const P = clamp(-rect.top / Math.max(1, rect.height - vh), 0, 1);
+      const s = ease(clamp(P / 0.2, 0, 1));
+      vl.style.transform = "translateX(" + (-s * 104) + "%)";
+      vr.style.transform = "translateX(" + (s * 104) + "%)";
+      vl.style.visibility = vr.style.visibility = s >= 1 ? "hidden" : "visible";
+      bar.style.setProperty("--p", P.toFixed(4));
+      const N = figs.length;
+      const u = -0.7 + clamp((P - 0.03) / 0.97, 0, 1) * (N - 1 + 0.7);
+      figs.forEach((el, i) => {
+        const d = u - i, last = i === N - 1;
+        let sc, op, blur = 0;
+        if (d < -1) { op = 0; sc = 0.3; }
+        else if (d < 0) { const k = ease(d + 1); sc = 0.3 + 0.7 * k; op = k; }
+        else if (last) { sc = 1; op = 1; }
+        else if (d <= 1) { sc = 1 + 1.15 * d * d; op = 1 - clamp(d * 1.15, 0, 1); blur = d * 9; }
+        else { op = 0; sc = 2.2; }
+        const o = OFF[i % OFF.length], k2 = clamp(Math.abs(d), 0, 1);
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = "translate(-50%, -50%) translate3d(" + (o[0] * (1 + d * 0.35)).toFixed(2) + "vw, " + (o[1] - d * 1.5).toFixed(2) + "vh, 0) rotate(" + (o[2] * (1 - k2) + d * 1.5).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+        el.style.filter = blur > 0.2 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+        el.style.zIndex = String(50 - Math.round(k2 * 10));
+        el.style.setProperty("--c", clamp(1 - k2 * 1.8, 0, 1).toFixed(2));
+        const on = k2 < 0.3 && op > 0.5;
+        el.style.pointerEvents = on ? "auto" : "none";
+        el.tabIndex = on ? 0 : -1;
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+    const setMode = () => {
+      pinned = mq.matches && !reduce;
+      gal.classList.toggle("is-pinned", pinned);
+      figs.forEach((f) => { f.style.cssText = ""; f.tabIndex = 0; });
+      if (pinned) render();
+    };
+    setMode();
+    mq.addEventListener("change", setMode);
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    /* на телефоне и без закрепления фото появляются по очереди */
+    if ("IntersectionObserver" in window) {
+      const gio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); gio.unobserve(e.target); } }), { threshold: 0.15 });
+      figs.forEach((f) => gio.observe(f));
+    } else figs.forEach((f) => f.classList.add("is-in"));
+  }
+
+  /* 4д. Плашка «Дженнифер»: строка с направлениями сменяется сама */
+  const roll = $(".roll");
+  if (roll) {
+    const tx = $$(".roll__txt span", roll), ic = $$(".roll__ico svg", roll), dt = $$(".roll__dots i", roll);
+    let i = 0, hold = false, seen = false;
+    const show = (n) => {
+      const old = i;
+      i = (n + tx.length) % tx.length;
+      tx.forEach((s) => s.classList.remove("is-out"));
+      tx[old].classList.remove("is-on"); tx[old].classList.add("is-out");
+      tx[i].classList.add("is-on");
+      ic.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      dt.forEach((d) => d.classList.remove("is-on"));
+      void roll.offsetWidth;
+      dt[i].classList.add("is-on");
+    };
+    ic[0].classList.add("is-on");
+    roll.addEventListener("click", () => show(i + 1));
+    roll.addEventListener("mouseenter", () => { hold = true; });
+    roll.addEventListener("mouseleave", () => { hold = false; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(roll); else seen = true;
+    if (!reduce) setInterval(() => { if (seen && !hold && !document.hidden) show(i + 1); }, 2800);
+  }
+
+  /* 4е. «Мой подход»: активный шаг и линия, которая прорисовывается при прокрутке */
+  const stepsEl = $(".steps");
+  if (stepsEl) {
+    const steps = $$(".step", stepsEl);
+    const setActive = (n) => steps.forEach((s, k) => { s.classList.toggle("is-active", k === n); s.classList.toggle("is-done", k < n); });
+    setActive(0);
+    if ("IntersectionObserver" in window) {
+      const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(steps.indexOf(e.target)); }), { rootMargin: "-40% 0px -45% 0px" });
+      steps.forEach((s) => so.observe(s));
+    }
+    const prog = () => {
+      const r = stepsEl.getBoundingClientRect();
+      stepsEl.style.setProperty("--prog", clamp((innerHeight * 0.6 - r.top) / r.height, 0, 1).toFixed(3));
+    };
+    addEventListener("scroll", prog, { passive: true });
+    addEventListener("resize", prog);
+    prog();
+  }
+
+  /* 4ж. Эмоциональные волны: тонкие линии, мягко откликаются на курсор */
+  const waveSvgs = $$("[data-waves]");
+  if (waveSvgs.length) {
+    const W = 1440, H = 600;
+    const waves = waveSvgs.map((svg) => ({ svg, paths: $$("path", svg), vis: false, mx: -9999 }));
+    const paint = (w, t) => {
+      w.paths.forEach((p, i) => {
+        const base = H * (0.22 + i * 0.13), amp = 24 + i * 9, f = 0.0034 + i * 0.0006, sp = 0.00028 * (1 + i * 0.25);
+        let d = "";
+        for (let x = 0; x <= W; x += 30) {
+          const near = Math.exp(-Math.pow((x - w.mx) / 240, 2));
+          d += (x ? "L" : "M") + x + " " + (base + Math.sin(x * f + t * sp + i * 1.7) * (amp + near * 46) + near * Math.sin(t * 0.002 + i) * 14).toFixed(1) + " ";
+        }
+        p.setAttribute("d", d);
+      });
+    };
+    waves.forEach((w) => {
+      paint(w, 1500);
+      if (!reduce) {
+        if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { w.vis = e.isIntersecting; }).observe(w.svg); else w.vis = true;
+        const host = w.svg.parentElement;
+        host.addEventListener("mousemove", (e) => { const r = host.getBoundingClientRect(); w.mx = ((e.clientX - r.left) / r.width) * W; }, { passive: true });
+        host.addEventListener("mouseleave", () => { w.mx = -9999; });
+      }
+    });
+    if (!reduce) {
+      let lastW = 0;
+      const tickW = (now) => { requestAnimationFrame(tickW); if (now - lastW < 33) return; lastW = now; waves.forEach((w) => { if (w.vis && !document.hidden) paint(w, now); }); };
+      requestAnimationFrame(tickW);
+    }
   }
 
   /* 5. Плеер на главной --------------------------------------------- */

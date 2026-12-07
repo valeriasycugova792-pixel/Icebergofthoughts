@@ -25,7 +25,7 @@
     star: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>',
   };
   const PALETTE = {
-    forest: { petals: ["#8f7cff", "#b9a6ff", "#7ba7ff", "#d9ceff", "#ffffff", "#ffb6e8"], shapes: ["heart", "sparkle"] },
+    forest: { petals: ["#8fb36a", "#6f9a4a", "#c58b4a", "#a8693a", "#d9b25f", "#b7d98a"], shapes: ["heart", "sparkle"] },
     cosmos: { petals: ["#ff9fd2", "#c9b0ff", "#9fc4ff", "#ffc2e6", "#ffffff", "#b79cff"], shapes: ["sparkle", "star", "heart"] },
   }[theme];
 
@@ -192,20 +192,29 @@
     });
   }
 
-  /* 4а. Цитата с «дверями»: слова и двери выбираются вместе */
+  /* 4а. Цитата-выбор: слова, фото, свет и подпись меняются вместе */
   const moodBox = $(".mood");
   if (moodBox) {
-    const picks = $$(".pick", moodBox), doors = $$(".door", moodBox), dots = $$(".mood__dots i", moodBox);
-    let cur = 0, timer = null, inView = false, hold = false;
+    const picks = $$(".pick", moodBox), imgs = $$(".mood__photo img", moodBox), glows = $$(".mood__glow i", moodBox);
+    const caps = $$(".mood__cap span", moodBox), dots = $$(".mood__dots i", moodBox);
+    let cur = 0, timer = null, inView = false, hold = false, tClear = null;
     const setMood = (n) => {
-      n = (n + doors.length) % doors.length;
+      n = (n + picks.length) % picks.length;
       if (n === cur) return;
+      const old = cur;
       cur = n;
-      doors.forEach((d, i) => { d.classList.toggle("is-on", i === cur); d.setAttribute("aria-pressed", String(i === cur)); });
+      imgs.forEach((im) => im.classList.remove("was"));
+      imgs[old].classList.remove("is-on");
+      imgs[old].classList.add("was");
+      imgs[cur].classList.add("is-on");
       picks.forEach((p, i) => p.classList.toggle("is-on", i === cur));
+      glows.forEach((x, i) => x.classList.toggle("is-on", i === cur));
+      caps.forEach((x, i) => x.classList.toggle("is-on", i === cur));
       dots.forEach((x) => x.classList.remove("is-on"));
       void moodBox.offsetWidth;
       dots[cur].classList.add("is-on");
+      clearTimeout(tClear);
+      tClear = setTimeout(() => imgs[old].classList.remove("was"), 1400);
     };
     const play = () => {
       clearInterval(timer);
@@ -213,18 +222,26 @@
       timer = setInterval(() => { if (inView && !hold && !document.hidden) setMood(cur + 1); }, 5200);
     };
     picks.forEach((p) => p.addEventListener("click", () => { setMood(+p.dataset.i); play(); }));
-    doors.forEach((d, i) => {
-      d.addEventListener("click", () => { setMood(i); play(); });
-      if (fine) d.addEventListener("mouseenter", () => setMood(i));
-    });
     moodBox.addEventListener("mouseenter", () => { hold = true; moodBox.classList.add("is-hold"); });
     moodBox.addEventListener("mouseleave", () => { hold = false; moodBox.classList.remove("is-hold"); });
     if ("IntersectionObserver" in window) new IntersectionObserver((e) => { inView = e[0].isIntersecting; }, { threshold: 0.35 }).observe(moodBox);
     else inView = true;
     play();
+    /* фото слегка наклоняется, а блик идёт за курсором */
+    const stage = $(".mood__stage", moodBox), photo = $(".mood__photo", moodBox);
+    if (fine && !reduce && stage) {
+      stage.addEventListener("mousemove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        photo.style.setProperty("--mx", x * 100 + "%");
+        photo.style.setProperty("--my", y * 100 + "%");
+        photo.style.setProperty("--rx", (0.5 - y) * 6 + "deg");
+        photo.style.setProperty("--ry", (x - 0.5) * 7 + "deg");
+      });
+      stage.addEventListener("mouseleave", () => { photo.style.setProperty("--rx", "0deg"); photo.style.setProperty("--ry", "0deg"); });
+    }
   }
 
-  
   /* 4г. Галерея-завеса: закреплённая сцена, ива раздвигается, фото «пролетают» одно за другим */
   const gal = $(".gallery");
   if (gal) {
@@ -357,10 +374,6 @@
       requestAnimationFrame(tickW);
     }
   }
-
-  /* 4з. Лёгкий параллакс сферы при прокрутке */
-  const orbEl = $(".orb");
-  if (orbEl && !reduce) addEventListener("scroll", () => orbEl.style.setProperty("--sy", Math.min(120, scrollY * 0.14) + "px"), { passive: true });
 
   /* 5. Плеер на главной --------------------------------------------- */
   const player = $(".player");
