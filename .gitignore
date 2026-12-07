@@ -1,0 +1,7 @@
+# системные файлы
+Thumbs.db
+.DS_Store
+
+# Vercel / Node
+.vercel
+node_modules
