@@ -1,0 +1,98 @@
+/* =====================================================================
+   ТЕМА «КОСМОС»: ночное небо, нежно-розовый, сиреневый, фиолетовый, синий.
+   Меняйте цвета здесь — структура сайта (style.css) не трогается.
+   ===================================================================== */
+:root {
+  /* основа */
+  --bg: #120c2b;
+  --ink: #f7f0ff;                    /* заголовки */
+  --text: rgba(222, 210, 250, 0.84); /* основной текст */
+  --line: rgba(200, 180, 255, 0.16);
+  --line-strong: rgba(200, 180, 255, 0.34);
+  --sh: 0, 0, 0;                     /* цвет теней (RGB) */
+
+  /* поверхности и стекло */
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --surface-hover: rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(32, 22, 76, 0.66);
+  --edge-a: rgba(255, 255, 255, 0.5);        /* обводка стекла: белая */
+  --edge-b: rgba(190, 140, 255, 0.6);        /* …в сиреневую */
+  --edge-c: rgba(255, 160, 215, 0.38);       /* …и розовую */
+  --field-bg: rgba(255, 255, 255, 0.07);
+  --focus: rgba(190, 140, 255, 0.32);
+  --spot: rgba(255, 160, 220, 0.2);
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d9c8ff' stroke-width='2'><path d='M1 1l6 6 6-6'/></svg>");
+
+  /* кнопки */
+  --btn-bg: linear-gradient(135deg, #f6a8d2, #b79cff);
+  --btn-solid: #a78bf5;
+  --btn-fg: #1a1238;
+  --btn-accent: #ffc2e2;
+  --btn-accent-fg: #1a1238;
+
+  /* акценты */
+  --accent: #ff9fd2;                 /* выделенные слова в заголовках */
+  --accent-d: #c9b0ff;
+  --eyebrow: #f7a9d6;                /* рукописные подписи */
+  --logo-ico: #ffc2e2;
+  --dot: #7be0b0;
+  --ico-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(180, 130, 255, 0.3));
+  --ico-fg: #ffd3ec;
+
+  /* цвета карточек «Мой подход» */
+  --tint-a: #b9449a;
+  --tint-b: #4a58d6;
+  --tint-c: #7a45c9;
+  --approach-bg: linear-gradient(170deg, rgba(130, 80, 210, 0.3) 0%, rgba(70, 90, 215, 0.26) 50%, rgba(235, 120, 195, 0.24) 100%);
+  --band: rgba(110, 80, 230, 0.16);
+
+  /* насыщенные секции */
+  --quote-bg: linear-gradient(150deg, #1e2a86 0%, #4b2a9c 55%, #a2429c 100%);
+  --quote-glow-a: rgba(255, 160, 220, 0.4);
+  --quote-glow-b: rgba(90, 150, 255, 0.4);
+  --cta-bg: linear-gradient(155deg, #33207d 0%, #6a2fa0 50%, #b24c9c 100%);
+  --cta-glow-a: rgba(110, 170, 255, 0.38);
+  --cta-glow-b: rgba(255, 150, 215, 0.42);
+  --on-dark: #fff7fd;
+  --on-dark-soft: rgba(255, 247, 253, 0.8);
+  --hl: #ffc2e6;
+  --hl-em: #cfe0ff;
+
+  /* подвал */
+  --footer-bg: linear-gradient(160deg, #0b0720, #190f3d 60%, #2a1456);
+  --footer-text: rgba(222, 210, 250, 0.78);
+  --footer-ink: #ffffff;
+  --footer-head: #ffb6dd;
+  --footer-line: rgba(200, 180, 255, 0.16);
+
+  /* обложки встреч */
+  --cover-song: linear-gradient(145deg, #ff8fc4, #8f7bff);
+  --cover-cards: linear-gradient(145deg, #3f58e0, #9fd0ff);
+  --cover-paint: linear-gradient(145deg, #7b3fc9, #e590d0);
+
+  /* фон, свет, фото */
+  --amb-1: rgba(255, 120, 190, 0.34);
+  --amb-2: rgba(110, 90, 255, 0.4);
+  --amb-3: rgba(60, 160, 255, 0.28);
+  --cur-a: rgba(255, 150, 210, 0.3);
+  --cur-b: rgba(120, 150, 255, 0.42);
+  --halo: rgba(255, 140, 205, 0.4);
+  --frame-bg: rgba(255, 255, 255, 0.08);
+  --photo-bg: #2a1b5a;
+  --grain: 0.25;
+  --grain-blend: overlay;
+
+  /* плеер */
+  --disc: conic-gradient(#1b1450, #6a4fe0, #1b1450, #e056a8, #1b1450);
+  --disc-core: linear-gradient(145deg, #ffb6dc, #c9b2ff);
+  --eq-a: #8fa4ff;
+  --eq-b: #ff9fd2;
+
+  /* декор на фоне (планеты и созвездия) */
+  --deco: #bda4ff;
+  --deco-o: 0.5;
+  --deco-alt: #ff9fd2;
+  --deco-alt-o: 0.5;
+}

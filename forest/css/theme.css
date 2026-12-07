@@ -1,0 +1,110 @@
+/* =====================================================================
+   ТЕМА «ЛЕС»: тёплый белый, салатовый, коричневый.
+   Меняйте цвета здесь — структура сайта (style.css) не трогается.
+   ===================================================================== */
+:root {
+  /* основа */
+  --bg: #f5efe3;
+  --ink: #1d2a21;                    /* заголовки */
+  --text: #4a463b;                   /* основной текст */
+  --line: rgba(29, 42, 33, 0.14);
+  --line-strong: rgba(29, 42, 33, 0.3);
+  --sh: 29, 42, 33;                  /* цвет теней (RGB) */
+
+  /* поверхности и стекло */
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-2: rgba(255, 255, 255, 0.62);
+  --surface-hover: rgba(255, 255, 255, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --edge-a: rgba(255, 255, 255, 0.95);       /* обводка стекла: белая */
+  --edge-b: rgba(31, 58, 43, 0.32);        /* …переходит в салатовую */
+  --edge-c: rgba(255, 255, 255, 0.4);
+  --field-bg: rgba(255, 255, 255, 0.75);
+  --focus: rgba(168, 105, 58, 0.25);
+  --spot: rgba(255, 255, 255, 0.7);
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%236b4b3a' stroke-width='2'><path d='M1 1l6 6 6-6'/></svg>");
+
+  /* кнопки */
+  --btn-bg: #1d2a21;
+  --btn-solid: #1d2a21;
+  --btn-fg: #f5efe3;
+  --btn-accent: #a8693a;
+  --btn-accent-fg: #fbf6ea;
+
+  /* акценты */
+  --accent: #a8693a;                 /* выделенные слова в заголовках */
+  --accent-d: #8a5530;
+  --eyebrow: #9a5f35;                /* рукописные подписи */
+  --logo-ico: #5e8a46;
+  --dot: #5f8f45;
+  --ico-bg: linear-gradient(145deg, #ffffff, #e9e0cb);
+  --ico-fg: #1f3a2b;
+
+  /* цвета карточек «Мой подход» */
+  --tint-a: #ebe2cf;
+  --tint-b: #e3e8d9;
+  --tint-c: #f3ecdd;
+  --approach-bg: #1f3326;
+  --band: rgba(0, 0, 0, 0);
+
+  /* насыщенные секции */
+  --quote-bg: #13211a;
+  --quote-glow-a: rgba(232, 163, 92, 0.22);
+  --quote-em: #1d2a21;
+  --quote-glow-b: rgba(214, 120, 90, 0.16);
+  --cta-bg: #1f3326;
+  --cta-glow-a: rgba(214, 190, 150, 0.14);
+  --cta-glow-b: rgba(168, 105, 58, 0.2);
+  --on-dark: #f5efe3;
+  --on-dark-soft: rgba(245, 239, 227, 0.78);
+  --hl: #e6b98a;
+  --hl-em: #f0c9a0;
+
+  /* подвал */
+  --footer-bg: #16241b;
+  --footer-text: rgba(245, 239, 227, 0.78);
+  --footer-ink: #f5efe3;
+  --footer-head: #e6b98a;
+  --footer-line: rgba(245, 239, 227, 0.16);
+
+  /* обложки встреч */
+  --cover-song: linear-gradient(145deg, #8a5a3a, #d9a86c);
+  --cover-cards: linear-gradient(145deg, #1f3a2b, #4c6b55);
+  --cover-paint: linear-gradient(145deg, #6b4b3a, #b08968);
+
+  /* фон, свет, фото */
+  --amb-1: rgba(214, 190, 150, 0.38);
+  --amb-2: rgba(150, 185, 140, 0.16);
+  --amb-3: rgba(176, 137, 104, 0.22);
+  --cur-a: rgba(214, 190, 150, 0.3);
+  --cur-b: rgba(168, 105, 58, 0.22);
+  --halo: rgba(214, 190, 150, 0.4);
+  --frame-bg: rgba(255, 255, 255, 0.4);
+  --photo-bg: #e3dcc8;
+
+  /* плеер и плашка «идёт запись»: тёмные, чтобы хорошо читались на светлом фоне */
+  --player-bg: rgba(30, 58, 42, 0.92);
+  --player-ink: #fbf7ef;
+  --player-text: rgba(251, 247, 239, 0.72);
+  --player-accent: #d3eaa6;
+  --player-hover: rgba(255, 255, 255, 0.14);
+  --player-play: #c7e08f;
+  --player-play-fg: #1e3b2a;
+  --player-line: rgba(255, 255, 255, 0.22);
+  --chip-bg: #f5efe3;
+  --chip-fg: #1d2a21;
+  --mark: rgba(170, 215, 120, 0.42);    /* светло-зелёный маркер под «целый мир» */
+
+  /* плеер */
+  --disc: conic-gradient(#25402f, #5e7f50, #25402f, #3b2a22, #25402f);
+  --disc-core: linear-gradient(145deg, #d3eaa6, #ffffff);
+  --eq-a: #e8b88a;
+  --eq-b: #a8693a;
+
+  /* декор на фоне */
+  --deco: #5f8f45;
+  --deco-o: 0.38;
+  --deco-alt: #a8793f;
+  --deco-alt-o: 0.45;
+}

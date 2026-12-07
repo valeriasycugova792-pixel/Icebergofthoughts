@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дженнифер — выбор версии сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&family=Marck+Script&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Стартовая страница: помогает выбрать одну из двух версий сайта */
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: #fbf7ef; color: #5b4b3e; font: 400 1.0625rem/1.7 "Nunito", system-ui, sans-serif; }
+  main { width: min(100%, 1040px); text-align: center; }
+  h1 { font: 500 clamp(2rem, 4vw, 3rem)/1.2 "Lora", serif; color: #2a2119; margin: 0 0 10px; }
+  .hand { font: 400 1.6rem "Marck Script", cursive; color: #5f8f45; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+  a.card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 32px; border-radius: 36px; text-align: left; text-decoration: none; color: #fff; position: relative; overflow: hidden; transition: box-shadow 0.5s, filter 0.5s; box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.5); }
+  a.card:hover { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.6); filter: brightness(1.06); }
+  a.card:active { transform: scale(0.99); }
+  .forest { background: radial-gradient(circle at 80% 15%, rgba(207, 232, 166, 0.6), transparent 55%), linear-gradient(155deg, #234030, #2e4b36 50%, #6b4b3a); }
+  .cosmos { background: radial-gradient(circle at 20% 15%, rgba(255, 160, 220, 0.55), transparent 55%), radial-gradient(circle at 85% 80%, rgba(90, 150, 255, 0.5), transparent 55%), linear-gradient(155deg, #1b1450, #4b2a9c 60%, #a2429c); }
+  a.card b { font: 500 1.9rem/1.2 "Lora", serif; }
+  a.card span { opacity: 0.85; margin-top: 6px; }
+  a.card em { font: normal 400 1.4rem "Marck Script", cursive; margin-bottom: 8px; opacity: 0.9; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } a.card { min-height: 240px; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="hand">две версии одного сайта</span>
+  <h1>Выбери настроение</h1>
+  <div class="grid">
+    <a class="card forest" href="forest/index.html"><em>душевно и тепло</em><b>Лес</b><span>салатовый, коричневый, листопад и первый снег</span></a>
+    <a class="card cosmos" href="cosmos/index.html"><em>нежно и вселенно</em><b>Космос</b><span>розовый, сиреневый, фиолетовый, синий и звёзды</span></a>
+  </div>
+</main>
+</body>
+</html>
