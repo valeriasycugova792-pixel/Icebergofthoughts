@@ -25,7 +25,7 @@
     star: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>',
   };
   const PALETTE = {
-    forest: { petals: ["#8fb36a", "#6f9a4a", "#c58b4a", "#a8693a", "#d9b25f", "#b7d98a"], shapes: ["heart", "sparkle"] },
+    forest: { petals: ["#8f7cff", "#b9a6ff", "#7ba7ff", "#d9ceff", "#ffffff", "#ffb6e8"], shapes: ["heart", "sparkle"] },
     cosmos: { petals: ["#ff9fd2", "#c9b0ff", "#9fc4ff", "#ffc2e6", "#ffffff", "#b79cff"], shapes: ["sparkle", "star", "heart"] },
   }[theme];
 
@@ -325,6 +325,42 @@
     addEventListener("resize", prog);
     prog();
   }
+
+  /* 4ж. Эмоциональные волны: тонкие линии, мягко откликаются на курсор */
+  const waveSvgs = $$("[data-waves]");
+  if (waveSvgs.length) {
+    const W = 1440, H = 600;
+    const waves = waveSvgs.map((svg) => ({ svg, paths: $$("path", svg), vis: false, mx: -9999 }));
+    const paint = (w, t) => {
+      w.paths.forEach((p, i) => {
+        const base = H * (0.22 + i * 0.13), amp = 24 + i * 9, f = 0.0034 + i * 0.0006, sp = 0.00028 * (1 + i * 0.25);
+        let d = "";
+        for (let x = 0; x <= W; x += 30) {
+          const near = Math.exp(-Math.pow((x - w.mx) / 240, 2));
+          d += (x ? "L" : "M") + x + " " + (base + Math.sin(x * f + t * sp + i * 1.7) * (amp + near * 46) + near * Math.sin(t * 0.002 + i) * 14).toFixed(1) + " ";
+        }
+        p.setAttribute("d", d);
+      });
+    };
+    waves.forEach((w) => {
+      paint(w, 1500);
+      if (!reduce) {
+        if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { w.vis = e.isIntersecting; }).observe(w.svg); else w.vis = true;
+        const host = w.svg.parentElement;
+        host.addEventListener("mousemove", (e) => { const r = host.getBoundingClientRect(); w.mx = ((e.clientX - r.left) / r.width) * W; }, { passive: true });
+        host.addEventListener("mouseleave", () => { w.mx = -9999; });
+      }
+    });
+    if (!reduce) {
+      let lastW = 0;
+      const tickW = (now) => { requestAnimationFrame(tickW); if (now - lastW < 33) return; lastW = now; waves.forEach((w) => { if (w.vis && !document.hidden) paint(w, now); }); };
+      requestAnimationFrame(tickW);
+    }
+  }
+
+  /* 4з. Лёгкий параллакс сферы при прокрутке */
+  const orbEl = $(".orb");
+  if (orbEl && !reduce) addEventListener("scroll", () => orbEl.style.setProperty("--sy", Math.min(120, scrollY * 0.14) + "px"), { passive: true });
 
   /* 5. Плеер на главной --------------------------------------------- */
   const player = $(".player");
