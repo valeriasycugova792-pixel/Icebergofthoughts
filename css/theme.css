@@ -1,0 +1,113 @@
+/* =====================================================================
+   ТЕМА «ЧЁРНАЯ ОРХИДЕЯ»: почти чёрный фон с сиренево-розовым оттенком,
+   орхидея (сиреневый), олива, тёплый кремовый текст — палитра референса
+   «Moon Blooming». Меняйте цвета здесь — структура сайта не трогается.
+   Предыдущие версии: Desktop\Jennifer-backup\light-v5-forest (светлая),
+   Desktop\Jennifer-backup\night-forest-v6 (чёрно-зелёная).
+   ===================================================================== */
+:root {
+  /* основа */
+  --bg: #060304;
+  --ink: #f3e9e6;                    /* заголовки */
+  --text: rgba(243, 233, 230, 0.74); /* основной текст */
+  --line: rgba(243, 233, 230, 0.14);
+  --line-strong: rgba(243, 233, 230, 0.3);
+  --sh: 0, 0, 0;
+
+  /* поверхности и стекло */
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(24, 12, 22, 0.76);
+  --edge-a: rgba(255, 255, 255, 0.16);
+  --edge-b: rgba(216, 167, 205, 0.22);
+  --edge-c: rgba(255, 255, 255, 0.08);
+  --field-bg: rgba(255, 255, 255, 0.06);
+  --focus: rgba(216, 167, 205, 0.32);
+  --spot: rgba(216, 167, 205, 0.14);
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23e3d2d8' stroke-width='2'><path d='M1 1l6 6 6-6'/></svg>");
+
+  /* кнопки */
+  --btn-bg: #c58bbc;
+  --btn-solid: #c58bbc;
+  --btn-fg: #1a0b17;
+  --btn-accent: #c58bbc;
+  --btn-accent-fg: #1a0b17;
+
+  /* акценты */
+  --accent: #dcaad1;                 /* выделенные слова в заголовках */
+  --accent-d: #c58bbc;
+  --eyebrow: #b8be7e;                /* рукописные подписи — олива */
+  --logo-ico: #dcaad1;
+  --dot: #b8be7e;
+  --ico-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  --ico-fg: #dcaad1;
+
+  /* цвета карточек «Мой подход» */
+  --tint-a: rgba(197, 139, 188, 0.18);
+  --tint-b: rgba(138, 143, 94, 0.2);
+  --tint-c: rgba(255, 255, 255, 0.06);
+  --approach-bg: linear-gradient(160deg, #1d1019, #0c0709);
+  --band: rgba(0, 0, 0, 0);
+
+  /* насыщенные секции */
+  --quote-bg: linear-gradient(160deg, #241322, #0e080d);
+  --quote-glow-a: rgba(216, 167, 205, 0.14);
+  --quote-em: #dcaad1;
+  --quote-glow-b: rgba(138, 143, 94, 0.18);
+  --cta-bg: linear-gradient(110deg, #8d4f86 0%, #6e5470 48%, #646a3f 100%);
+  --cta-glow-a: rgba(236, 201, 228, 0.28);
+  --cta-glow-b: rgba(184, 190, 126, 0.2);
+  --on-dark: #f6ece9;
+  --on-dark-soft: rgba(246, 236, 233, 0.8);
+  --hl: #f0d2ea;
+  --hl-em: #f6e0f1;
+
+  /* подвал */
+  --footer-bg: #030102;
+  --footer-text: rgba(243, 233, 230, 0.7);
+  --footer-ink: #f3e9e6;
+  --footer-head: #dcaad1;
+  --footer-line: rgba(243, 233, 230, 0.14);
+
+  /* обложки встреч */
+  --cover-song: linear-gradient(145deg, #8d4f86, #e0b2d6);
+  --cover-cards: linear-gradient(145deg, #4b5230, #a2a870);
+  --cover-paint: linear-gradient(145deg, #4a2748, #c58bbc);
+
+  /* фон, свет, фото */
+  --amb-1: rgba(216, 167, 205, 0.12);
+  --amb-2: rgba(138, 143, 94, 0.12);
+  --amb-3: rgba(184, 110, 174, 0.14);
+  --cur-a: rgba(216, 167, 205, 0.32);
+  --cur-b: rgba(184, 190, 126, 0.24);
+  --halo: rgba(216, 167, 205, 0.2);
+  --frame-bg: rgba(255, 255, 255, 0.05);
+  --photo-bg: #170d15;
+
+  /* плеер и плашка «идёт запись» */
+  --player-bg: rgba(26, 13, 23, 0.88);
+  --player-ink: #f3e9e6;
+  --player-text: rgba(243, 233, 230, 0.7);
+  --player-accent: #dcaad1;
+  --player-hover: rgba(255, 255, 255, 0.14);
+  --player-play: #dcaad1;
+  --player-play-fg: #1a0b17;
+  --player-line: rgba(255, 255, 255, 0.22);
+  --chip-bg: rgba(26, 13, 23, 0.84);
+  --chip-fg: #f3e9e6;
+  --mark: rgba(216, 167, 205, 0.26);
+
+  /* плеер */
+  --disc: conic-gradient(#3b1f38, #a2a870, #3b1f38, #c58bbc, #3b1f38);
+  --disc-core: linear-gradient(145deg, #dcaad1, #ffffff);
+  --eq-a: #dcaad1;
+  --eq-b: #a2a870;
+
+  /* декор на фоне */
+  --deco: #dcaad1;
+  --deco-o: 0.3;
+  --deco-alt: #b8be7e;
+  --deco-alt-o: 0.36;
+}
